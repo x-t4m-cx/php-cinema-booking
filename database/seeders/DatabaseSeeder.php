@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Enums\UserRole;
+use App\Models\Service;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -11,15 +12,15 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
+    
+
+
     public function run(): void
     {
-        /*
-         * Demo accounts, one per role. They share the password "password",
-         * which is also shown on the local sign-in page.
-         */
+        
+
+
+
         $accounts = [
             ['name' => 'Администратор', 'email' => 'admin@cinema.test', 'role' => UserRole::Admin],
             ['name' => 'Менеджер', 'email' => 'manager@cinema.test', 'role' => UserRole::Manager],
@@ -33,6 +34,25 @@ class DatabaseSeeder extends Seeder
                     'name' => $account['name'],
                     'role' => $account['role'],
                     'password' => 'password',
+                ],
+            );
+        }
+
+        
+
+
+        $services = [
+            ['name' => 'Попкорн', 'description' => 'Большое ведро солёного попкорна', 'price' => '350.00'],
+            ['name' => 'Напиток', 'description' => 'Кола 0,5 л', 'price' => '200.00'],
+            ['name' => 'Начос', 'description' => 'С сырным соусом на выбор', 'price' => '300.00'],
+        ];
+
+        foreach ($services as $service) {
+            Service::query()->updateOrCreate(
+                ['name' => $service['name']],
+                [
+                    'description' => $service['description'],
+                    'price' => $service['price'],
                 ],
             );
         }

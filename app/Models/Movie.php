@@ -9,25 +9,25 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
-/**
- * A film that can be scheduled in the cinema.
- *
- * @property int $id
- * @property string $title
- * @property string|null $description
- * @property int $duration_minutes
- * @property bool $is_active
- * @property-read string $duration_label
- * @property Carbon $created_at
- * @property Carbon $updated_at
- * @property-read Collection<int, MovieSession> $sessions
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
 #[Fillable(['title', 'description', 'duration_minutes', 'is_active'])]
 class Movie extends Model
 {
-    /**
-     * Human readable duration, for example "2 ч 15 мин".
-     */
+    
+
+
     protected function durationLabel(): Attribute
     {
         return Attribute::get(fn (): string => sprintf(
@@ -37,11 +37,11 @@ class Movie extends Model
         ));
     }
 
-    /**
-     * Attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    
+
+
+
+
     protected function casts(): array
     {
         return [
@@ -49,11 +49,11 @@ class Movie extends Model
         ];
     }
 
-    /**
-     * Screenings of this film.
-     *
-     * @return HasMany<MovieSession, $this>
-     */
+    
+
+
+
+
     public function sessions(): HasMany
     {
         return $this->hasMany(MovieSession::class);

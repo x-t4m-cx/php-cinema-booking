@@ -20,6 +20,10 @@
                href="{{ route('halls.index') }}">Залы</a>
             <a class="topnav__link @if (request()->routeIs('movies.*')) is-active @endif"
                href="{{ route('movies.index') }}">Фильмы</a>
+            @can('viewAny', App\Models\Service::class)
+                <a class="topnav__link @if (request()->routeIs('services.*')) is-active @endif"
+                   href="{{ route('services.index') }}">Услуги</a>
+            @endcan
             @can('viewAny', App\Models\MovieSession::class)
                 <a class="topnav__link @if (request()->routeIs('sessions.*')) is-active @endif"
                    href="{{ route('sessions.index') }}">Сеансы</a>
@@ -28,6 +32,10 @@
                 <a class="topnav__link @if (request()->routeIs('users.*')) is-active @endif"
                    href="{{ route('users.index') }}">Пользователи</a>
             @endcan
+            @auth
+                <a class="topnav__link @if (request()->routeIs('profile.*', 'bookings.*')) is-active @endif"
+                   href="{{ route('profile.index') }}">Мои бронирования</a>
+            @endauth
         </nav>
 
         <div class="topbar__account">

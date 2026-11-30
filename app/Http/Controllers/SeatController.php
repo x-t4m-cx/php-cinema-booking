@@ -14,9 +14,9 @@ class SeatController extends Controller
 {
     public function __construct(private readonly SeatService $seats) {}
 
-    /**
-     * Form for a new seat of the hall.
-     */
+    
+
+
     public function create(Hall $hall): View
     {
         $this->authorize('create', Seat::class);
@@ -27,9 +27,9 @@ class SeatController extends Controller
         ]);
     }
 
-    /**
-     * Store a seat in the hall.
-     */
+    
+
+
     public function store(StoreSeatRequest $request, Hall $hall): RedirectResponse
     {
         $this->authorize('create', Seat::class);
@@ -41,9 +41,9 @@ class SeatController extends Controller
             ->with('status', "Место добавлено: {$seat->label}.");
     }
 
-    /**
-     * Single seat page.
-     */
+    
+
+
     public function show(Seat $seat): View
     {
         return view('seats.show', [
@@ -51,9 +51,9 @@ class SeatController extends Controller
         ]);
     }
 
-    /**
-     * Form for editing a seat.
-     */
+    
+
+
     public function edit(Seat $seat): View
     {
         $this->authorize('update', $seat);
@@ -64,9 +64,9 @@ class SeatController extends Controller
         ]);
     }
 
-    /**
-     * Update a seat.
-     */
+    
+
+
     public function update(UpdateSeatRequest $request, Seat $seat): RedirectResponse
     {
         $this->authorize('update', $seat);
@@ -78,9 +78,9 @@ class SeatController extends Controller
             ->with('status', 'Место обновлено.');
     }
 
-    /**
-     * Delete a seat that is not booked.
-     */
+    
+
+
     public function destroy(Seat $seat): RedirectResponse
     {
         $this->authorize('delete', $seat);

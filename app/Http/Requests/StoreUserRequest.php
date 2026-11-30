@@ -12,9 +12,9 @@ class StoreUserRequest extends FormRequest
         return true;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
+    
+
+
     public function rules(): array
     {
         return [
@@ -24,9 +24,9 @@ class StoreUserRequest extends FormRequest
         ];
     }
 
-    /**
-     * @return array<string, string>
-     */
+    
+
+
     public function attributes(): array
     {
         return [
@@ -36,9 +36,9 @@ class StoreUserRequest extends FormRequest
         ];
     }
 
-    /**
-     * @return array<string, string>
-     */
+    
+
+
     public function messages(): array
     {
         return [

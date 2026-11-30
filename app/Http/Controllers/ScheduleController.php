@@ -11,16 +11,16 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
-/**
- * Public poster: the sessions any visitor can see.
- */
+
+
+
 class ScheduleController extends Controller
 {
     public function __construct(private readonly MovieSessionService $sessions) {}
 
-    /**
-     * Schedule for one day or for all upcoming days.
-     */
+    
+
+
     public function index(Request $request): View|RedirectResponse
     {
         $today = now()->startOfDay();
@@ -90,12 +90,12 @@ class ScheduleController extends Controller
         ]);
     }
 
-    /**
-     * Sessions grouped by film, ordered by the first session of each film.
-     *
-     * @param  Collection<int, MovieSession>  $sessions
-     * @return Collection<int, array{movie: Movie, sessions: Collection<int, MovieSession>}>
-     */
+    
+
+
+
+
+
     private function groupByMovie(Collection $sessions): Collection
     {
         return $sessions
