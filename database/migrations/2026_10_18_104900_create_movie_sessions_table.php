@@ -7,9 +7,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('movie_sessions', function (Blueprint $table) {
@@ -22,14 +19,10 @@ return new class extends Migration
             $table->string('status')->default(MovieSessionStatus::Scheduled->value);
             $table->timestamps();
 
-            // A hall cannot host two sessions at the same moment.
             $table->unique(['hall_id', 'starts_at']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('movie_sessions');

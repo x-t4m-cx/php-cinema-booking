@@ -6,6 +6,8 @@ use App\Enums\MovieSessionStatus;
 use App\Models\Hall;
 use App\Models\Movie;
 use App\Models\MovieSession;
+use App\Models\User;
+use App\Services\HallService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
@@ -188,29 +190,33 @@ class SchedulePageTest extends TestCase
             ->assertSee('Расписание пока не опубликовано.');
     }
 
-    public function test_session_card_opens_the_booking_placeholder(): void
+    public function test_session_card_opens_the_booking_page(): void
     {
         $movie = $this->movie();
         $hall = $this->hall();
+        app(HallService::class)->createMissingSeats($hall);
         $session = $this->makeSession($movie, $hall, '2026-10-26 14:00');
 
         $this->get(route('schedule.index'))
             ->assertOk()
             ->assertSee(route('bookings.create', $session), false);
 
-        $this->get(route('bookings.create', $session))
+        $this->actingAs(User::factory()->buyer()->create())
+            ->get(route('bookings.create', $session))
             ->assertOk()
-            ->assertSee('Бронирование')
-            ->assertSee('Выбор мест и оплата появятся позже.');
+            ->assertSee('Выбор мест');
     }
 
     public function test_cancelled_session_has_no_booking_page(): void
     {
         $movie = $this->movie();
         $hall = $this->hall();
+        app(HallService::class)->createMissingSeats($hall);
         $session = $this->makeSession($movie, $hall, '2026-10-26 14:00', MovieSessionStatus::Cancelled);
 
-        $this->get(route('bookings.create', $session))->assertNotFound();
+        $this->actingAs(User::factory()->buyer()->create())
+            ->get(route('bookings.create', $session))
+            ->assertNotFound();
     }
 
     public function test_past_date_redirects_to_today(): void

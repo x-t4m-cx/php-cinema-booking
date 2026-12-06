@@ -1,4 +1,4 @@
-/* Кинотеатр — оформление панели управления */
+
 
 :root {
     --bg: #f3f4f6;
@@ -33,8 +33,6 @@ body.layout {
 a {
     color: inherit;
 }
-
-/* Шапка */
 
 .topbar {
     display: flex;
@@ -127,8 +125,6 @@ a {
     color: #fff;
 }
 
-/* Каркас страницы */
-
 .page {
     flex: 1;
     width: 100%;
@@ -178,8 +174,6 @@ a {
     margin-top: 22px;
 }
 
-/* Сообщения */
-
 .alert {
     margin-bottom: 18px;
     padding: 12px 16px;
@@ -210,8 +204,6 @@ a {
     color: #7f1d1d;
 }
 
-/* Карточки */
-
 .card {
     padding: 22px;
     background: var(--surface);
@@ -241,8 +233,6 @@ a {
 .card__head .section-title {
     margin-bottom: 0;
 }
-
-/* Таблицы */
 
 .table {
     width: 100%;
@@ -307,8 +297,6 @@ a {
 .link--strong {
     font-weight: 600;
 }
-
-/* Кнопки */
 
 .btn {
     display: inline-flex;
@@ -383,8 +371,6 @@ a {
     gap: 6px;
 }
 
-/* Бейджи и статистика */
-
 .badge {
     display: inline-block;
     min-width: 26px;
@@ -456,8 +442,6 @@ a {
     color: var(--ink-soft);
     font-size: 13px;
 }
-
-/* Формы */
 
 .form {
     display: flex;
@@ -534,8 +518,6 @@ a {
     padding-top: 4px;
 }
 
-/* Определения */
-
 .details {
     display: grid;
     grid-template-columns: 190px 1fr;
@@ -564,8 +546,6 @@ a {
     padding: 8px 0;
     color: var(--ink-soft);
 }
-
-/* Зал и сетка мест */
 
 .hall {
     padding: 18px 8px 8px;
@@ -681,8 +661,6 @@ a {
     display: flex;
     align-items: center;
 }
-
-/* Расписание */
 
 .schedule-bar {
     display: flex;
@@ -855,8 +833,6 @@ a {
     margin: 14px 0 0;
 }
 
-/* Занятость зала */
-
 .slots {
     margin: 0;
     padding: 0;
@@ -886,8 +862,6 @@ a {
     color: var(--ink-soft);
     font-size: 13px;
 }
-
-/* Пагинация */
 
 .pager {
     display: flex;
@@ -921,8 +895,6 @@ a {
     color: var(--ink-soft);
 }
 
-/* Вход */
-
 .auth {
     max-width: 440px;
     margin: 12px auto 0;
@@ -947,8 +919,6 @@ a {
 .auth__demo {
     margin-top: 8px;
 }
-
-/* Адаптивность */
 
 @media (max-width: 720px) {
     .topbar,
@@ -985,4 +955,204 @@ a {
         overflow-x: auto;
         white-space: nowrap;
     }
+}
+
+.alert--info {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1e3a8a;
+}
+
+.alert__text {
+    margin: 4px 0 0;
+}
+
+.alert .form__actions {
+    margin-top: 12px;
+    padding-top: 0;
+}
+
+.badge--warn {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.seat--reserved {
+    border-color: #fcd34d;
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.seat--paid {
+    border-color: #86efac;
+    background: #dcfce7;
+    color: #14532d;
+}
+
+.seat--mine {
+    border-color: #93c5fd;
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.seat--pick {
+    position: relative;
+    cursor: pointer;
+}
+
+.seat--pick input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.seat--pick:hover {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand);
+    transform: translateY(-1px);
+}
+
+.seat--pick:focus-within {
+    outline: 2px solid rgba(194, 65, 12, .45);
+    outline-offset: 2px;
+}
+
+.seat--pick:has(input:checked),
+.seat--pick.is-selected {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.booking__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.booking__picked {
+    margin: 0;
+    font-size: 15px;
+}
+
+.booking__picked b {
+    color: var(--brand);
+}
+
+.countdown {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.services {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.services__head .section-title {
+    margin-bottom: 4px;
+}
+
+.services__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.service-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fbfcfd;
+    transition: border-color .15s, background-color .15s;
+}
+
+.service-row.is-selected {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+}
+
+.service-row__select {
+    display: flex;
+    flex: 1 1 220px;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.service-row__select input {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: var(--brand);
+}
+
+.service-row__main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.service-row__name {
+    font-weight: 600;
+}
+
+.service-row__description {
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.service-row__price {
+    color: var(--brand);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.service-row__quantity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.service-row__quantity select {
+    min-width: 66px;
+}
+
+.service-lines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.service-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
 }

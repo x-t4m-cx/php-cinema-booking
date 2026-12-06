@@ -6,16 +6,8 @@ use App\Models\Hall;
 use App\Models\Seat;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Manual seat management inside an already generated hall grid.
- */
 class SeatService
 {
-    /**
-     * @param  array{row_number: int, seat_number: int, is_active?: bool}  $data
-     *
-     * @throws ValidationException
-     */
     public function create(Hall $hall, array $data): Seat
     {
         $row = (int) $data['row_number'];
@@ -30,11 +22,6 @@ class SeatService
         ]);
     }
 
-    /**
-     * @param  array{row_number: int, seat_number: int, is_active?: bool}  $data
-     *
-     * @throws ValidationException
-     */
     public function update(Seat $seat, array $data): Seat
     {
         $row = (int) $data['row_number'];
@@ -53,11 +40,6 @@ class SeatService
         return $seat;
     }
 
-    /**
-     * Delete a seat that is not part of any booking.
-     *
-     * @throws ValidationException
-     */
     public function delete(Seat $seat): void
     {
         if ($seat->bookingSeats()->exists()) {
@@ -69,9 +51,6 @@ class SeatService
         $seat->delete();
     }
 
-    /**
-     * @throws ValidationException
-     */
     private function ensurePositionIsFree(Hall $hall, int $row, int $number, ?int $ignoreId = null): void
     {
         $exists = $hall->seats()

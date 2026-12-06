@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Seat;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateSeatRequest extends FormRequest
@@ -12,12 +11,8 @@ class UpdateSeatRequest extends FormRequest
         return true;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     public function rules(): array
     {
-        /** @var Seat $seat */
         $seat = $this->route('seat');
         $hall = $seat->hall;
 
@@ -28,9 +23,6 @@ class UpdateSeatRequest extends FormRequest
         ];
     }
 
-    /**
-     * @return array<string, string>
-     */
     public function attributes(): array
     {
         return [
@@ -40,9 +32,6 @@ class UpdateSeatRequest extends FormRequest
         ];
     }
 
-    /**
-     * @return array<string, string>
-     */
     public function messages(): array
     {
         return [

@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Hall;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreSeatRequest extends FormRequest
@@ -12,12 +11,8 @@ class StoreSeatRequest extends FormRequest
         return true;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     public function rules(): array
     {
-        /** @var Hall $hall */
         $hall = $this->route('hall');
 
         return [
@@ -27,9 +22,6 @@ class StoreSeatRequest extends FormRequest
         ];
     }
 
-    /**
-     * @return array<string, string>
-     */
     public function attributes(): array
     {
         return [
@@ -39,9 +31,6 @@ class StoreSeatRequest extends FormRequest
         ];
     }
 
-    /**
-     * @return array<string, string>
-     */
     public function messages(): array
     {
         return [

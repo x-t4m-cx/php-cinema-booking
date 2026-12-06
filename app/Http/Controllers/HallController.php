@@ -13,9 +13,6 @@ class HallController extends Controller
 {
     public function __construct(private readonly HallService $halls) {}
 
-    /**
-     * List of halls.
-     */
     public function index(): View
     {
         return view('halls.index', [
@@ -26,9 +23,6 @@ class HallController extends Controller
         ]);
     }
 
-    /**
-     * Form for a new hall.
-     */
     public function create(): View
     {
         $this->authorize('create', Hall::class);
@@ -38,9 +32,6 @@ class HallController extends Controller
         ]);
     }
 
-    /**
-     * Store a hall and generate its seat grid.
-     */
     public function store(StoreHallRequest $request): RedirectResponse
     {
         $this->authorize('create', Hall::class);
@@ -52,9 +43,6 @@ class HallController extends Controller
             ->with('status', "Зал «{$hall->name}» создан, места сгенерированы.");
     }
 
-    /**
-     * Hall page with the seat grid.
-     */
     public function show(Hall $hall): View
     {
         return view('halls.show', [
@@ -64,9 +52,6 @@ class HallController extends Controller
         ]);
     }
 
-    /**
-     * Form for editing a hall.
-     */
     public function edit(Hall $hall): View
     {
         $this->authorize('update', $hall);
@@ -76,9 +61,6 @@ class HallController extends Controller
         ]);
     }
 
-    /**
-     * Update a hall and resize its seat grid.
-     */
     public function update(UpdateHallRequest $request, Hall $hall): RedirectResponse
     {
         $this->authorize('update', $hall);
@@ -90,9 +72,6 @@ class HallController extends Controller
             ->with('status', 'Зал обновлён, сетка мест синхронизирована.');
     }
 
-    /**
-     * Delete a hall without bookings.
-     */
     public function destroy(Hall $hall): RedirectResponse
     {
         $this->authorize('delete', $hall);

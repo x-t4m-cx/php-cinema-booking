@@ -9,16 +9,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Hall lifecycle: the seat grid is always kept in sync with the hall size.
- */
 class HallService
 {
-    /**
-     * Create a hall together with its full seat grid.
-     *
-     * @param  array{name: string, rows_count: int, seats_per_rows: int, is_active?: bool}  $data
-     */
     public function create(array $data): Hall
     {
         return DB::transaction(function () use ($data): Hall {
@@ -29,11 +21,6 @@ class HallService
         });
     }
 
-    /**
-     * Update a hall and resize its seat grid.
-     *
-     * @param  array{name: string, rows_count: int, seats_per_rows: int, is_active?: bool}  $data
-     */
     public function update(Hall $hall, array $data): Hall
     {
         return DB::transaction(function () use ($hall, $data): Hall {
@@ -47,11 +34,6 @@ class HallService
         });
     }
 
-    /**
-     * Delete a hall that is not used by any booking yet.
-     *
-     * @throws ValidationException
-     */
     public function delete(Hall $hall): void
     {
         if ($hall->bookings()->exists()) {
@@ -63,11 +45,6 @@ class HallService
         $hall->delete();
     }
 
-    /**
-     * Create the seats that are missing for the current hall size.
-     *
-     * @return int number of created seats
-     */
     public function createMissingSeats(Hall $hall): int
     {
         $existing = $hall->seats()
@@ -101,14 +78,6 @@ class HallService
         return count($rows);
     }
 
-    /**
-     * Remove (or deactivate) seats that no longer fit into the hall grid.
-     *
-     * Seats that already take part in a booking are only deactivated, so the
-     * booking history stays readable.
-     *
-     * @return array{deleted: int, deactivated: int}
-     */
     public function dropSeatsOutsideGrid(Hall $hall): array
     {
         $seats = $hall->seats()
@@ -139,11 +108,6 @@ class HallService
         return ['deleted' => $deleted, 'deactivated' => $deactivated];
     }
 
-    /**
-     * Seats of the hall grouped by row, together with the booking flag.
-     *
-     * @return array<int, array<int, array{seat: Seat, booked: bool}>>
-     */
     public function seatGrid(Hall $hall): array
     {
         $booked = $this->bookedSeatIds($hall);
@@ -162,11 +126,6 @@ class HallService
             ->all();
     }
 
-    /**
-     * Short summary shown above the seat grid.
-     *
-     * @return array{total: int, active: int, inactive: int, booked: int}
-     */
     public function seatStats(Hall $hall): array
     {
         return [
@@ -177,18 +136,19 @@ class HallService
         ];
     }
 
-    /**
-     * Ids of the seats that belong to a booking which is not cancelled.
-     *
-     * @return Collection<int, int>
-     */
     private function bookedSeatIds(Hall $hall): Collection
     {
         return DB::table('booking_seats')
             ->join('bookings', 'bookings.id', '=', 'booking_seats.booking_id')
             ->join('seats', 'seats.id', '=', 'booking_seats.seat_id')
             ->where('seats.hall_id', $hall->id)
-            ->where('bookings.status', '!=', BookingStatus::Cancelled->value)
+            ->where(function ($query): void {
+                $query->where('bookings.status', BookingStatus::Confirmed->value)
+                    ->orWhere(function ($query): void {
+                        $query->where('bookings.status', BookingStatus::Pending->value)
+                            ->where('bookings.expires_at', '>', now());
+                    });
+            })
             ->distinct()
             ->pluck('booking_seats.seat_id');
     }

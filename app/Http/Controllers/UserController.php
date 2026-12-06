@@ -14,9 +14,6 @@ class UserController extends Controller
 {
     public function __construct(private readonly UserService $users) {}
 
-    /**
-     * Accounts of the panel and their roles.
-     */
     public function index(): View
     {
         $this->authorize('viewAny', User::class);
@@ -29,9 +26,6 @@ class UserController extends Controller
         ]);
     }
 
-    /**
-     * Form for a new staff account.
-     */
     public function create(): View
     {
         $this->authorize('create', User::class);
@@ -39,9 +33,6 @@ class UserController extends Controller
         return view('users.create');
     }
 
-    /**
-     * Store a new manager.
-     */
     public function store(StoreUserRequest $request): RedirectResponse
     {
         $this->authorize('create', User::class);
@@ -53,9 +44,6 @@ class UserController extends Controller
             ->with('status', "Менеджер «{$user->name}» создан.");
     }
 
-    /**
-     * Change the role of a customer or a manager.
-     */
     public function update(UpdateUserRoleRequest $request, User $user): RedirectResponse
     {
         $this->authorize('update', $user);

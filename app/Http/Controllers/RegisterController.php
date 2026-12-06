@@ -12,17 +12,11 @@ class RegisterController extends Controller
 {
     public function __construct(private readonly UserService $users) {}
 
-    /**
-     * Sign-up form for customers.
-     */
     public function create(): View
     {
         return view('auth.register');
     }
 
-    /**
-     * Register a customer and sign them in.
-     */
     public function store(StoreUserRequest $request): RedirectResponse
     {
         $user = $this->users->register($request->validated());

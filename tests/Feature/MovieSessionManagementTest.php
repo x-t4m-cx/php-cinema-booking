@@ -50,9 +50,6 @@ class MovieSessionManagementTest extends TestCase
         ]);
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     private function payload(Movie $movie, Hall $hall, string $time, string $date = self::DATE): array
     {
         return [

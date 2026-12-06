@@ -18,9 +18,6 @@ class MovieSessionController extends Controller
 {
     public function __construct(private readonly MovieSessionService $sessions) {}
 
-    /**
-     * Screening schedule.
-     */
     public function index(): View
     {
         $this->authorize('viewAny', MovieSession::class);
@@ -33,9 +30,6 @@ class MovieSessionController extends Controller
         ]);
     }
 
-    /**
-     * Form for a new session.
-     */
     public function create(Request $request): View
     {
         $this->authorize('create', MovieSession::class);
@@ -43,9 +37,6 @@ class MovieSessionController extends Controller
         return view('sessions.create', $this->formData(new MovieSession, $request));
     }
 
-    /**
-     * Store a new session.
-     */
     public function store(StoreMovieSessionRequest $request): RedirectResponse
     {
         $this->authorize('create', MovieSession::class);
@@ -57,9 +48,6 @@ class MovieSessionController extends Controller
             ->with('status', "Сеанс «{$session->movie->title}» в зале «{$session->hall->name}» на {$session->starts_at->format('d.m H:i')} создан.");
     }
 
-    /**
-     * Form for editing a session.
-     */
     public function edit(Request $request, MovieSession $session): View
     {
         $this->authorize('update', $session);
@@ -67,9 +55,6 @@ class MovieSessionController extends Controller
         return view('sessions.edit', $this->formData($session, $request));
     }
 
-    /**
-     * Update a session. The session does not conflict with itself.
-     */
     public function update(UpdateMovieSessionRequest $request, MovieSession $session): RedirectResponse
     {
         $this->authorize('update', $session);
@@ -81,9 +66,6 @@ class MovieSessionController extends Controller
             ->with('status', 'Сеанс обновлён.');
     }
 
-    /**
-     * Cancel a session and free its slot.
-     */
     public function cancel(MovieSession $session): RedirectResponse
     {
         $this->authorize('cancel', $session);
@@ -95,9 +77,6 @@ class MovieSessionController extends Controller
             ->with('status', 'Сеанс отменён, слот освобождён для новых сеансов.');
     }
 
-    /**
-     * Busy intervals of a hall on a day, used by the session form.
-     */
     public function occupied(Request $request): JsonResponse
     {
         $this->authorize('viewAny', MovieSession::class);
@@ -128,11 +107,6 @@ class MovieSessionController extends Controller
         ]);
     }
 
-    /**
-     * Data shared by the create and edit forms.
-     *
-     * @return array<string, mixed>
-     */
     private function formData(MovieSession $session, Request $request): array
     {
         $defaultStart = now()->addMinutes(30);

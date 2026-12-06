@@ -2,17 +2,28 @@
 
 namespace App\Enums;
 
-/**
- * Lifecycle of a customer booking.
- */
 enum BookingStatus: string
 {
-    /** Created, seats reserved, not paid yet. */
     case Pending = 'pending';
 
-    /** Paid and confirmed. */
     case Confirmed = 'confirmed';
 
-    /** Cancelled by the customer or the cinema; seats are released. */
     case Cancelled = 'cancelled';
+
+    case Expired = 'expired';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Pending => 'Ждёт оплаты',
+            self::Confirmed => 'Оплачена',
+            self::Cancelled => 'Отменена',
+            self::Expired => 'Истекла',
+        };
+    }
+
+    public function isActive(): bool
+    {
+        return $this === self::Pending || $this === self::Confirmed;
+    }
 }

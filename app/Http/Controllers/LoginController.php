@@ -10,17 +10,11 @@ use Illuminate\View\View;
 
 class LoginController extends Controller
 {
-    /**
-     * Sign-in form.
-     */
     public function create(): View
     {
         return view('auth.login');
     }
 
-    /**
-     * Sign the user in and send them to the film catalogue.
-     */
     public function store(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
@@ -38,18 +32,11 @@ class LoginController extends Controller
 
         $user = $request->user();
 
-        /*
-         * Every role can open the catalogue, so it is a safe landing page even
-         * when the sign-in was triggered by a management URL.
-         */
         return redirect()
             ->route('movies.index')
             ->with('status', "Вы вошли как {$user->role->label()}.");
     }
 
-    /**
-     * Sign the user out.
-     */
     public function destroy(Request $request): RedirectResponse
     {
         Auth::logout();

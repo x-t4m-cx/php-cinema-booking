@@ -13,9 +13,6 @@ class MovieController extends Controller
 {
     public function __construct(private readonly MovieService $movies) {}
 
-    /**
-     * Movie catalogue.
-     */
     public function index(): View
     {
         return view('movies.index', [
@@ -26,9 +23,6 @@ class MovieController extends Controller
         ]);
     }
 
-    /**
-     * Form for a new movie.
-     */
     public function create(): View
     {
         $this->authorize('create', Movie::class);
@@ -38,9 +32,6 @@ class MovieController extends Controller
         ]);
     }
 
-    /**
-     * Store a new movie.
-     */
     public function store(StoreMovieRequest $request): RedirectResponse
     {
         $this->authorize('create', Movie::class);
@@ -52,9 +43,6 @@ class MovieController extends Controller
             ->with('status', "Фильм «{$movie->title}» добавлен.");
     }
 
-    /**
-     * Single movie page.
-     */
     public function show(Movie $movie): View
     {
         return view('movies.show', [
@@ -62,9 +50,6 @@ class MovieController extends Controller
         ]);
     }
 
-    /**
-     * Form for editing a movie.
-     */
     public function edit(Movie $movie): View
     {
         $this->authorize('update', $movie);
@@ -74,9 +59,6 @@ class MovieController extends Controller
         ]);
     }
 
-    /**
-     * Update a movie.
-     */
     public function update(UpdateMovieRequest $request, Movie $movie): RedirectResponse
     {
         $this->authorize('update', $movie);
@@ -88,9 +70,6 @@ class MovieController extends Controller
             ->with('status', 'Изменения сохранены.');
     }
 
-    /**
-     * Delete a movie that has no screenings.
-     */
     public function destroy(Movie $movie): RedirectResponse
     {
         $this->authorize('delete', $movie);
