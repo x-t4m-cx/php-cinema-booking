@@ -28,13 +28,18 @@ class BookingController extends Controller
 
         $session->loadMissing(['movie', 'hall']);
 
-        $grid = $this->bookings->seatGrid($session, $request->user());
+        $grid = $this->bookings->seatGrid($session);
         $freeCount = 0;
+        $hasInactive = false;
 
         foreach ($grid as $cells) {
             foreach ($cells as $cell) {
                 if ($cell['state'] === 'free') {
                     $freeCount++;
+                }
+
+                if ($cell['state'] === 'inactive') {
+                    $hasInactive = true;
                 }
             }
         }
@@ -43,6 +48,7 @@ class BookingController extends Controller
             'session' => $session,
             'grid' => $grid,
             'freeCount' => $freeCount,
+            'hasInactive' => $hasInactive,
             'activeHold' => $this->bookings->activeHoldFor($request->user(), $session),
             'services' => $this->bookings->availableServices(),
             'holdMinutes' => BookingService::HOLD_MINUTES,

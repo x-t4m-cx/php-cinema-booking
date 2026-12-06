@@ -123,9 +123,9 @@ class BookingService
         return $booking;
     }
 
-    public function seatGrid(MovieSession $session, User $user): array
+    public function seatGrid(MovieSession $session): array
     {
-        $states = $this->occupiedSeatStates($session, $user);
+        $booked = $this->bookedSeatIds($session);
 
         return Seat::query()
             ->where('hall_id', $session->hall_id)
@@ -136,7 +136,7 @@ class BookingService
             ->map(fn (Collection $seats): array => $seats
                 ->map(fn (Seat $seat): array => [
                     'seat' => $seat,
-                    'state' => $seat->is_active ? ($states[$seat->id] ?? 'free') : 'inactive',
+                    'state' => $seat->is_active ? ($booked->contains($seat->id) ? 'booked' : 'free') : 'inactive',
                 ])
                 ->values()
                 ->all())
@@ -228,35 +228,19 @@ class BookingService
         ]);
     }
 
-    private function occupiedSeatStates(MovieSession $session, User $user): array
+    private function bookedSeatIds(MovieSession $session): Collection
     {
-        $bookings = Booking::query()
-            ->where('movie_session_id', $session->id)
+        return DB::table('booking_seats')
+            ->join('bookings', 'bookings.id', '=', 'booking_seats.booking_id')
+            ->where('bookings.movie_session_id', $session->id)
             ->where(function ($query): void {
-                $query->where('status', BookingStatus::Confirmed->value)
+                $query->where('bookings.status', BookingStatus::Confirmed->value)
                     ->orWhere(function ($query): void {
-                        $query->where('status', BookingStatus::Pending->value)
-                            ->where('expires_at', '>', now());
+                        $query->where('bookings.status', BookingStatus::Pending->value)
+                            ->where('bookings.expires_at', '>', now());
                     });
             })
-            ->with('bookingSeats')
-            ->get();
-
-        $states = [];
-
-        foreach ($bookings as $booking) {
-            $state = $booking->status === BookingStatus::Confirmed ? 'paid' : 'reserved';
-
-            if ((int) $booking->user_id === (int) $user->id) {
-                $state = 'mine';
-            }
-
-            foreach ($booking->bookingSeats as $bookingSeat) {
-                $states[$bookingSeat->seat_id] = $state;
-            }
-        }
-
-        return $states;
+            ->pluck('booking_seats.seat_id');
     }
 
     private function prepareServices(array $services): array

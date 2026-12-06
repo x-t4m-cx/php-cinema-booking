@@ -3,9 +3,7 @@
 @section('title', 'Бронирование: ' . $session->movie->title)
 
 @php($stateLabels = [
-    'reserved' => 'удерживается',
-    'paid' => 'оплачено',
-    'mine' => 'ваша бронь',
+    'booked' => 'забронировано',
     'inactive' => 'недоступно',
 ])
 
@@ -107,10 +105,11 @@
 
                 <ul class="legend">
                     <li class="legend__item"><span class="seat seat--active seat--legend">1</span> свободно</li>
-                    <li class="legend__item"><span class="seat seat--reserved seat--legend">2</span> удерживается</li>
-                    <li class="legend__item"><span class="seat seat--paid seat--legend">3</span> оплачено</li>
-                    <li class="legend__item"><span class="seat seat--mine seat--legend">4</span> ваша бронь</li>
-                    <li class="legend__item"><span class="seat seat--inactive seat--legend">5</span> недоступно</li>
+                    <li class="legend__item"><span class="seat seat--selected seat--legend">2</span> выбрано</li>
+                    <li class="legend__item"><span class="seat seat--booked seat--legend">3</span> забронировано</li>
+                    @if ($hasInactive)
+                        <li class="legend__item"><span class="seat seat--inactive seat--legend">4</span> недоступно</li>
+                    @endif
                 </ul>
 
                 @if ($services->isNotEmpty())

@@ -977,22 +977,10 @@ a {
     color: #92400e;
 }
 
-.seat--reserved {
-    border-color: #fcd34d;
-    background: #fef3c7;
-    color: #92400e;
-}
-
-.seat--paid {
-    border-color: #86efac;
-    background: #dcfce7;
-    color: #14532d;
-}
-
-.seat--mine {
-    border-color: #93c5fd;
-    background: #dbeafe;
-    color: #1e40af;
+.seat--selected {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
 }
 
 .seat--pick {

@@ -288,6 +288,23 @@ class BookingTest extends TestCase
         $this->assertDatabaseCount('bookings', 2);
     }
 
+    public function test_booking_page_shows_booked_seats_without_paid_status(): void
+    {
+        $owner = User::factory()->buyer()->create();
+        $viewer = User::factory()->buyer()->create();
+        $session = $this->makeSession($this->movie(), $this->hall());
+        $seat = $session->hall->seats()->firstOrFail();
+
+        $this->makeBooking($owner, $session, [$seat->id]);
+
+        $this->actingAs($viewer)
+            ->get(route('bookings.create', $session))
+            ->assertOk()
+            ->assertSee('выбрано')
+            ->assertSee('забронировано')
+            ->assertDontSee('оплачено');
+    }
+
     public function test_page_says_when_there_are_no_free_seats(): void
     {
         $owner = User::factory()->buyer()->create();
