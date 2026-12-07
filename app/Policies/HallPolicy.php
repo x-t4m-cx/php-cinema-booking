@@ -24,7 +24,7 @@ class HallPolicy
 
     public function update(User $user, Hall $hall): bool
     {
-        return $user->isAdmin();
+        return $user->isAdmin() || $user->isManager();
     }
 
     public function delete(User $user, Hall $hall): bool

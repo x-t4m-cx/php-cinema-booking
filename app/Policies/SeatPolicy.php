@@ -24,7 +24,7 @@ class SeatPolicy
 
     public function update(User $user, Seat $seat): bool
     {
-        return $user->isAdmin();
+        return $user->isAdmin() || $user->isManager();
     }
 
     public function delete(User $user, Seat $seat): bool

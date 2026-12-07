@@ -24,7 +24,7 @@ class MoviePolicy
 
     public function update(User $user, Movie $movie): bool
     {
-        return $user->isAdmin();
+        return $user->isAdmin() || $user->isManager();
     }
 
     public function delete(User $user, Movie $movie): bool

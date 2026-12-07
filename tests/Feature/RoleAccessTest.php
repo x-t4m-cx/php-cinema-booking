@@ -117,33 +117,71 @@ class RoleAccessTest extends TestCase
         $this->assertDatabaseHas('movies', ['title' => 'Интерстеллар']);
     }
 
-    public function test_manager_cannot_edit_or_delete_films(): void
+    public function test_manager_can_edit_but_cannot_delete_films(): void
     {
         $movie = $this->movie();
 
         $this->actingAs(User::factory()->manager()->create());
 
-        $this->get(route('movies.edit', $movie))->assertForbidden();
+        $this->get(route('movies.edit', $movie))
+            ->assertOk()
+            ->assertSee('Редактирование фильма');
+
         $this->put(route('movies.update', $movie), [
             'title' => 'Другое название',
             'duration_minutes' => 100,
-        ])->assertForbidden();
-        $this->delete(route('movies.destroy', $movie))->assertForbidden();
+        ])->assertRedirect(route('movies.show', $movie));
 
-        $this->assertSame('Дюна', $movie->fresh()->title);
+        $this->assertSame('Другое название', $movie->fresh()->title);
+
+        $this->delete(route('movies.destroy', $movie))->assertForbidden();
+        $this->assertDatabaseHas('movies', ['id' => $movie->id]);
     }
 
-    public function test_manager_cannot_manage_halls(): void
+    public function test_manager_can_edit_hall_but_cannot_create_or_delete_it(): void
     {
         $hall = $this->hall();
 
         $this->actingAs(User::factory()->manager()->create());
 
         $this->get(route('halls.create'))->assertForbidden();
-        $this->get(route('halls.edit', $hall))->assertForbidden();
+        $this->get(route('halls.edit', $hall))->assertOk();
+
+        $this->put(route('halls.update', $hall), [
+            'name' => 'Новый зал',
+            'rows_count' => 1,
+            'seats_per_rows' => 2,
+        ])->assertRedirect(route('halls.show', $hall));
+
+        $this->assertSame('Новый зал', $hall->fresh()->name);
+
+        $this->delete(route('halls.destroy', $hall))->assertForbidden();
+        $this->assertDatabaseHas('halls', ['id' => $hall->id]);
     }
 
-    public function test_manager_sees_only_the_create_button(): void
+    public function test_manager_can_edit_seat_but_cannot_create_or_delete_it(): void
+    {
+        $hall = $this->hall();
+        $seat = $hall->seats()->firstOrFail();
+
+        $this->actingAs(User::factory()->manager()->create());
+
+        $this->get(route('halls.seats.create', $hall))->assertForbidden();
+        $this->get(route('seats.edit', $seat))->assertOk();
+
+        $this->put(route('seats.update', $seat), [
+            'row_number' => 1,
+            'seat_number' => 1,
+            'is_active' => '0',
+        ])->assertRedirect(route('seats.show', $seat));
+
+        $this->assertFalse($seat->fresh()->is_active);
+
+        $this->delete(route('seats.destroy', $seat))->assertForbidden();
+        $this->assertDatabaseHas('seats', ['id' => $seat->id]);
+    }
+
+    public function test_manager_sees_create_and_edit_buttons_but_not_delete(): void
     {
         $this->movie();
 
@@ -151,7 +189,7 @@ class RoleAccessTest extends TestCase
             ->get(route('movies.index'))
             ->assertOk()
             ->assertSee('Добавить фильм')
-            ->assertDontSee('Изменить')
+            ->assertSee('Изменить')
             ->assertDontSee('Удалить');
     }
 

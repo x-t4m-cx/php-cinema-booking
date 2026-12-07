@@ -19,7 +19,7 @@ class ServicePolicy
 
     public function update(User $user, Service $service): bool
     {
-        return $user->isAdmin();
+        return $user->isAdmin() || $user->isManager();
     }
 
     public function delete(User $user, Service $service): bool

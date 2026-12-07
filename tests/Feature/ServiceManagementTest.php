@@ -45,6 +45,26 @@ class ServiceManagementTest extends TestCase
         ])->assertForbidden();
     }
 
+    public function test_manager_can_update_but_cannot_delete_a_service(): void
+    {
+        $service = Service::create(['name' => 'Попкорн', 'price' => '350.00']);
+
+        $this->actingAs(User::factory()->manager()->create());
+
+        $this->get(route('services.edit', $service))->assertOk()->assertSee('Редактирование услуги');
+
+        $this->put(route('services.update', $service), [
+            'name' => 'Попкорн большой',
+            'description' => 'Новое описание',
+            'price' => '400.00',
+        ])->assertRedirect(route('services.index'));
+
+        $this->assertSame('Попкорн большой', $service->fresh()->name);
+
+        $this->delete(route('services.destroy', $service))->assertForbidden();
+        $this->assertDatabaseHas('services', ['id' => $service->id]);
+    }
+
     public function test_admin_can_update_and_delete_a_service(): void
     {
         $service = Service::create(['name' => 'Попкорн', 'price' => '350.00']);
