@@ -68,11 +68,6 @@
         </div>
     </div>
 
-    <p class="field__hint">
-        Окончание считается по длительности фильма. Между сеансами заложен буфер
-        {{ $buffer }} минут на уборку зала и посадку зрителей.
-    </p>
-
     <div class="form__actions">
         <button class="btn btn--primary" type="submit">{{ $editing ? 'Сохранить' : 'Создать сеанс' }}</button>
         <a class="btn btn--ghost" href="{{ route('sessions.index') }}">Отмена</a>

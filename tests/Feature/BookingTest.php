@@ -174,7 +174,8 @@ class BookingTest extends TestCase
         $this->actingAs($user)
             ->get(route('bookings.show', $booking))
             ->assertOk()
-            ->assertSee('Это учебная заглушка оплаты.');
+            ->assertSee('Оплатить')
+            ->assertDontSee('заглушка');
 
         $this->post(route('bookings.pay', $booking))
             ->assertRedirect(route('profile.index'));

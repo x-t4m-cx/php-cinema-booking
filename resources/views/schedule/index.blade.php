@@ -8,13 +8,6 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">Расписание</h1>
-            <p class="page-subtitle">
-                @if ($showAll)
-                    Все будущие сеансы с сегодняшнего дня.
-                @else
-                    Сеансы на {{ $selected->format('d.m.Y') }}.
-                @endif
-            </p>
         </div>
     </div>
 

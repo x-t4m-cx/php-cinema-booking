@@ -134,7 +134,6 @@ class MovieSessionController extends Controller
             'occupied' => $hall
                 ? $this->sessions->occupiedOn($hall, $day, $session->exists ? $session : null)
                 : collect(),
-            'buffer' => MovieSession::BUFFER_MINUTES,
         ];
     }
 }

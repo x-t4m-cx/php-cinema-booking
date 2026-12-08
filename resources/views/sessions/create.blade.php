@@ -6,9 +6,6 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">Новый сеанс</h1>
-            <p class="page-subtitle">
-                Выберите фильм, зал и время начала. Свободные окна зала видны под формой.
-            </p>
         </div>
         <a class="btn btn--ghost" href="{{ route('sessions.index') }}">К списку сеансов</a>
     </div>

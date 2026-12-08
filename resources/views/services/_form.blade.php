@@ -9,14 +9,14 @@
     <div class="field">
         <label class="field__label" for="name">Название</label>
         <input class="field__input" id="name" name="name" type="text" maxlength="255" required
-               value="{{ old('name', $service->name) }}" placeholder="Например, попкорн">
+               value="{{ old('name', $service->name) }}" placeholder="Название">
         @error('name')<p class="field__error">{{ $message }}</p>@enderror
     </div>
 
     <div class="field">
         <label class="field__label" for="description">Описание</label>
         <textarea class="field__input" id="description" name="description" rows="4" maxlength="2000"
-                  placeholder="Необязательно: размер порции, вкус, состав">{{ old('description', $service->description) }}</textarea>
+                  placeholder="Описание">{{ old('description', $service->description) }}</textarea>
         @error('description')<p class="field__error">{{ $message }}</p>@enderror
     </div>
 

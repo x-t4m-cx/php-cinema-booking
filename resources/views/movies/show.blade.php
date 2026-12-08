@@ -6,7 +6,6 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">{{ $movie->title }}</h1>
-            <p class="page-subtitle">Карточка фильма</p>
         </div>
         @canany(['update', 'delete'], $movie)
             <div class="page-head__actions">
@@ -31,10 +30,6 @@
         <div class="stat">
             <span class="stat__value">{{ $movie->duration_label }}</span>
             <span class="stat__label">длительность</span>
-        </div>
-        <div class="stat">
-            <span class="stat__value">{{ $movie->sessions_count }}</span>
-            <span class="stat__label">сеансов</span>
         </div>
     </div>
 

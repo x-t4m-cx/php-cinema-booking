@@ -5,8 +5,7 @@
 @section('content')
     <div class="auth">
         <div class="card auth__card">
-            <h1 class="auth__title">Вход в панель</h1>
-            <p class="page-subtitle">Войдите, чтобы управлять афишей или бронировать места.</p>
+            <h1 class="auth__title">Вход</h1>
 
             @include('partials.errors')
 
@@ -41,12 +40,6 @@
                 <a class="link" href="{{ route('register') }}">Зарегистрируйтесь</a>.
             </p>
 
-            @if (app()->isLocal())
-                <p class="field__hint auth__demo">
-                    Демо-доступы: admin@cinema.test, manager@cinema.test, buyer@cinema.test.
-                    Пароль у всех — <b>password</b>.
-                </p>
-            @endif
         </div>
     </div>
 @endsection

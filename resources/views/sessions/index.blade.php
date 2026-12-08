@@ -6,10 +6,6 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">Сеансы</h1>
-            <p class="page-subtitle">
-                Расписание по залам. Между сеансами учитывается буфер
-                {{ App\Models\MovieSession::BUFFER_MINUTES }} минут.
-            </p>
         </div>
         <a class="btn btn--primary" href="{{ route('sessions.create') }}">Добавить сеанс</a>
     </div>

@@ -30,11 +30,7 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
-        $user = $request->user();
-
-        return redirect()
-            ->route('movies.index')
-            ->with('status', "Вы вошли как {$user->role->label()}.");
+        return redirect()->route('movies.index');
     }
 
     public function destroy(Request $request): RedirectResponse
@@ -44,8 +40,6 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()
-            ->route('movies.index')
-            ->with('status', 'Вы вышли из панели.');
+        return redirect()->route('movies.index');
     }
 }

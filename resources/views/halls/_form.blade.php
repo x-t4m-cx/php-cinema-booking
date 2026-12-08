@@ -9,7 +9,7 @@
     <div class="field">
         <label class="field__label" for="name">Название зала</label>
         <input class="field__input" id="name" name="name" type="text" maxlength="100" required
-               value="{{ old('name', $hall->name) }}" placeholder="Например, Красный зал">
+               value="{{ old('name', $hall->name) }}" placeholder="Название зала">
         @error('name')<p class="field__error">{{ $message }}</p>@enderror
     </div>
 
@@ -35,19 +35,7 @@
             <input name="is_active" type="checkbox" value="1" @checked(old('is_active', $hall->is_active ?? true))>
             Зал открыт
         </label>
-        <p class="field__hint">
-            Закрытый зал остаётся в старых сеансах, но новые сеансы в нём создать нельзя.
-        </p>
     </div>
-
-    @if ($editing)
-        <p class="field__hint">
-            При изменении размеров сетка пересобирается: недостающие места создаются, лишние удаляются.
-            Места, которые уже есть в бронях, не удаляются, а отключаются.
-        </p>
-    @else
-        <p class="field__hint">Сетка мест создастся автоматически по размерам зала.</p>
-    @endif
 
     <div class="form__actions">
         <button class="btn btn--primary" type="submit">{{ $editing ? 'Сохранить' : 'Создать зал' }}</button>

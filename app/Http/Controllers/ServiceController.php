@@ -17,7 +17,6 @@ class ServiceController extends Controller
 
         return view('services.index', [
             'services' => Service::query()
-                ->withCount('bookingServices')
                 ->orderBy('name')
                 ->paginate(10),
         ]);

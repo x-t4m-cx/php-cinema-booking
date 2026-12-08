@@ -6,7 +6,6 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">Залы</h1>
-            <p class="page-subtitle">Нажмите на название зала, чтобы открыть сетку мест.</p>
         </div>
         @can('create', App\Models\Hall::class)
             <a class="btn btn--primary" href="{{ route('halls.create') }}">Добавить зал</a>
@@ -29,7 +28,6 @@
                         <th>Рядов</th>
                         <th>Мест в ряду</th>
                         <th>Всего мест</th>
-                        <th>Сеансов</th>
                         <th class="table__actions">Действия</th>
                     </tr>
                 </thead>
@@ -45,7 +43,6 @@
                             <td class="nowrap">{{ $hall->rows_count }}</td>
                             <td class="nowrap">{{ $hall->seats_per_rows }}</td>
                             <td><span class="badge">{{ $hall->seats_count }}</span></td>
-                            <td><span class="badge">{{ $hall->sessions_count }}</span></td>
                             <td class="table__actions">
                                 <a class="btn btn--sm btn--primary" href="{{ route('halls.show', $hall) }}">Сетка мест</a>
                                 @can('update', $hall)

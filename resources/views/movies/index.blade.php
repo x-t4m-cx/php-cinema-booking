@@ -2,11 +2,12 @@
 
 @section('title', 'Фильмы')
 
+@php($canManage = auth()->check() && (auth()->user()->isAdmin() || auth()->user()->isManager()))
+
 @section('content')
     <div class="page-head">
         <div>
             <h1 class="page-title">Фильмы</h1>
-            <p class="page-subtitle">Каталог фильмов и количество назначенных сеансов.</p>
         </div>
         @can('create', App\Models\Movie::class)
             <a class="btn btn--primary" href="{{ route('movies.create') }}">Добавить фильм</a>
@@ -27,8 +28,9 @@
                     <tr>
                         <th>Название</th>
                         <th>Длительность</th>
-                        <th>Сеансов</th>
-                        <th class="table__actions">Действия</th>
+                        @if ($canManage)
+                            <th class="table__actions">Действия</th>
+                        @endif
                     </tr>
                 </thead>
                 <tbody>
@@ -44,21 +46,21 @@
                                 @endif
                             </td>
                             <td class="nowrap">{{ $movie->duration_label }}</td>
-                            <td><span class="badge">{{ $movie->sessions_count }}</span></td>
-                            <td class="table__actions">
-                                <a class="btn btn--sm btn--ghost" href="{{ route('movies.show', $movie) }}">Просмотр</a>
-                                @can('update', $movie)
-                                    <a class="btn btn--sm" href="{{ route('movies.edit', $movie) }}">Изменить</a>
-                                @endcan
-                                @can('delete', $movie)
-                                    <form class="inline" method="POST" action="{{ route('movies.destroy', $movie) }}"
-                                          onsubmit="return confirm('Удалить фильм «{{ $movie->title }}»?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button class="btn btn--sm btn--danger" type="submit">Удалить</button>
-                                    </form>
-                                @endcan
-                            </td>
+                            @if ($canManage)
+                                <td class="table__actions">
+                                    @can('update', $movie)
+                                        <a class="btn btn--sm" href="{{ route('movies.edit', $movie) }}">Изменить</a>
+                                    @endcan
+                                    @can('delete', $movie)
+                                        <form class="inline" method="POST" action="{{ route('movies.destroy', $movie) }}"
+                                              onsubmit="return confirm('Удалить фильм «{{ $movie->title }}»?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="btn btn--sm btn--danger" type="submit">Удалить</button>
+                                        </form>
+                                    @endcan
+                                </td>
+                            @endif
                         </tr>
                     @endforeach
                 </tbody>

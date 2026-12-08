@@ -12,7 +12,7 @@
         @foreach ($group['sessions'] as $session)
             <a class="session-card" href="{{ route('bookings.create', $session) }}">
                 <span class="session-card__time">
-                    {{ $session->starts_at->format('H:i') }}–{{ $session->ends_at->format('H:i') }}
+                    {{ $session->starts_at->format('H:i') }}
                 </span>
                 <span class="session-card__meta">{{ $session->hall->name }}</span>
                 <span class="session-card__price">{{ number_format((float) $session->price, 0, ',', ' ') }} ₽</span>

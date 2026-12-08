@@ -88,9 +88,7 @@
             </div>
         @elseif ($booking->isPending() && ! $booking->isExpired())
             <div class="alert alert--info">
-                <strong>Это учебная заглушка оплаты.</strong>
                 <p class="alert__text">
-                    Настоящие деньги не списываются: кнопка просто помечает бронь оплаченной.
                     Места удерживаются до {{ $booking->expires_at->format('H:i') }},
                     осталось <b data-countdown="{{ $secondsLeft }}">{{ gmdate('i:s', $secondsLeft) }}</b>.
                 </p>
@@ -99,7 +97,7 @@
             <div class="form__actions">
                 <form class="inline" method="POST" action="{{ route('bookings.pay', $booking) }}">
                     @csrf
-                    <button class="btn btn--primary" type="submit">Оплатить (тест)</button>
+                    <button class="btn btn--primary" type="submit">Оплатить</button>
                 </form>
 
                 <form class="inline" method="POST" action="{{ route('bookings.cancel', $booking) }}"

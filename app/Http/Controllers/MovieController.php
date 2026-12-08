@@ -17,7 +17,6 @@ class MovieController extends Controller
     {
         return view('movies.index', [
             'movies' => Movie::query()
-                ->withCount('sessions')
                 ->orderBy('title')
                 ->paginate(10),
         ]);
@@ -46,7 +45,7 @@ class MovieController extends Controller
     public function show(Movie $movie): View
     {
         return view('movies.show', [
-            'movie' => $movie->loadCount('sessions'),
+            'movie' => $movie,
         ]);
     }
 

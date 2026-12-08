@@ -3,14 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Панель кинотеатра')</title>
+    <title>@yield('title', 'Кинотеатр')</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body class="layout">
     <header class="topbar">
         <a class="brand" href="{{ route('halls.index') }}">
-            <span class="brand__mark">🎬</span>
-            <span class="brand__text">Кинотеатр<b>· панель</b></span>
+            <span class="brand__text">Кинотеатр</span>
         </a>
 
         <nav class="topnav">
@@ -34,14 +33,16 @@
             @endcan
             @auth
                 <a class="topnav__link @if (request()->routeIs('profile.*', 'bookings.*')) is-active @endif"
-                   href="{{ route('profile.index') }}">Мои бронирования</a>
+                   href="{{ route('profile.index') }}">Мои билеты</a>
             @endauth
         </nav>
 
         <div class="topbar__account">
             @auth
                 <span class="topbar__name">{{ auth()->user()->name }}</span>
-                <span class="role role--{{ auth()->user()->role->value }}">{{ auth()->user()->role->label() }}</span>
+                @unless (auth()->user()->isBuyer())
+                    <span class="role">{{ auth()->user()->role->label() }}</span>
+                @endunless
                 <form class="inline" method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button class="btn btn--sm topbar__logout" type="submit">Выйти</button>
@@ -61,9 +62,5 @@
         @yield('content')
     </main>
 
-    <footer class="footer">
-        <span>Бронирование мест в кинотеатре</span>
-        <span>{{ now()->format('d.m.Y') }}</span>
-    </footer>
 </body>
 </html>

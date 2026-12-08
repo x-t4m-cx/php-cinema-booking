@@ -11,27 +11,20 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">Мои билеты</h1>
-            <p class="page-subtitle">Предстоящие брони и история покупок.</p>
         </div>
         <a class="btn" href="{{ route('schedule.index') }}">К расписанию</a>
     </div>
 
     @include('partials.errors')
 
-    <div class="stats">
-        <div class="stat">
-            <span class="stat__value">{{ $active->count() }}</span>
-            <span class="stat__label">активных</span>
+    @if ($pendingCount > 0)
+        <div class="stats">
+            <div class="stat">
+                <span class="stat__value">{{ $pendingCount }}</span>
+                <span class="stat__label">ждут оплаты</span>
+            </div>
         </div>
-        <div class="stat">
-            <span class="stat__value">{{ $paidCount }}</span>
-            <span class="stat__label">оплачено</span>
-        </div>
-        <div class="stat">
-            <span class="stat__value">{{ $pendingCount }}</span>
-            <span class="stat__label">ждут оплаты</span>
-        </div>
-    </div>
+    @endif
 
     @if ($active->isEmpty() && $history->isEmpty())
         <div class="card">
@@ -46,7 +39,6 @@
         <div class="card">
             <div class="card__head">
                 <h2 class="section-title">Предстоящие</h2>
-                <p class="muted">Неоплаченные места ждут оплату {{ App\Services\BookingService::HOLD_MINUTES }} минут.</p>
             </div>
 
             <table class="table">

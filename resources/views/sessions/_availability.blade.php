@@ -34,10 +34,6 @@
         @endif
     </div>
 
-    <p class="field__hint">
-        В списке учтён буфер {{ $buffer }} минут: зал занят не только на время фильма.
-    </p>
-
     <script>
         (() => {
             const block = document.getElementById('hall-availability');

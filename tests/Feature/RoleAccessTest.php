@@ -96,7 +96,9 @@ class RoleAccessTest extends TestCase
         $this->actingAs(User::factory()->buyer()->create())
             ->get(route('movies.index'))
             ->assertOk()
-            ->assertSee('Просмотр')
+            ->assertSee('Дюна')
+            ->assertDontSee('Действия')
+            ->assertDontSee('Просмотр')
             ->assertDontSee('Добавить фильм')
             ->assertDontSee('Изменить')
             ->assertDontSee('Удалить');
@@ -221,8 +223,10 @@ class RoleAccessTest extends TestCase
     {
         $this->get(route('login'))
             ->assertOk()
-            ->assertSee('Вход в панель')
-            ->assertSee('Email');
+            ->assertSee('Вход')
+            ->assertSee('Email')
+            ->assertDontSee('панель')
+            ->assertDontSee('Демо-доступы');
     }
 
     public function test_user_can_sign_in(): void

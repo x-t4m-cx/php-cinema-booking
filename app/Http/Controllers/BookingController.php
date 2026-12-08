@@ -51,7 +51,6 @@ class BookingController extends Controller
             'hasInactive' => $hasInactive,
             'activeHold' => $this->bookings->activeHoldFor($request->user(), $session),
             'services' => $this->bookings->availableServices(),
-            'holdMinutes' => BookingService::HOLD_MINUTES,
         ]);
     }
 
@@ -67,9 +66,7 @@ class BookingController extends Controller
 
         $booking = $this->bookings->create($request->user(), $session, $validated['seats'], $services);
 
-        return redirect()
-            ->route('bookings.show', $booking)
-            ->with('status', 'Места удерживаются за вами '.BookingService::HOLD_MINUTES.' минут. Оплатите бронь, чтобы сохранить их.');
+        return redirect()->route('bookings.show', $booking);
     }
 
     public function show(Booking $booking): View

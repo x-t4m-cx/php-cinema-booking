@@ -28,8 +28,6 @@
         </div>
     </div>
 
-    <p class="field__hint">Роль назначается автоматически: новый сотрудник станет менеджером.</p>
-
     <div class="form__actions">
         <button class="btn btn--primary" type="submit">Создать менеджера</button>
         <a class="btn btn--ghost" href="{{ route('users.index') }}">Отмена</a>

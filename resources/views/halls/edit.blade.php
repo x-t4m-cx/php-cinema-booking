@@ -6,7 +6,6 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">Редактирование зала</h1>
-            <p class="page-subtitle">{{ $hall->name }} · {{ $hall->rows_count }} × {{ $hall->seats_per_rows }}</p>
         </div>
         <a class="btn btn--ghost" href="{{ route('halls.show', $hall) }}">К сетке зала</a>
     </div>

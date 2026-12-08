@@ -35,8 +35,7 @@ class SeatManagementTest extends TestCase
 
         $this->get(route('halls.seats.create', $hall))
             ->assertOk()
-            ->assertSee('Новое место')
-            ->assertSee('Зал «Зал»', false);
+            ->assertSee('Новое место');
     }
 
     public function test_seat_can_be_stored_in_the_hall(): void

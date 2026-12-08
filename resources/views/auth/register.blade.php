@@ -6,9 +6,6 @@
     <div class="auth">
         <div class="card auth__card">
             <h1 class="auth__title">Регистрация</h1>
-            <p class="page-subtitle">
-                Аккаунт покупателя: просмотр каталога, а бронирование и оплата появятся позже.
-            </p>
 
             @include('partials.errors')
 

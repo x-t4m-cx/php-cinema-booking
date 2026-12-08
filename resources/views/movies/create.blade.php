@@ -6,7 +6,6 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">Новый фильм</h1>
-            <p class="page-subtitle">Заполните карточку фильма.</p>
         </div>
         <a class="btn btn--ghost" href="{{ route('movies.index') }}">К списку фильмов</a>
     </div>

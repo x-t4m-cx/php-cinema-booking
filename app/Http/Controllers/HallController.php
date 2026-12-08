@@ -17,7 +17,7 @@ class HallController extends Controller
     {
         return view('halls.index', [
             'halls' => Hall::query()
-                ->withCount(['seats', 'sessions'])
+                ->withCount('seats')
                 ->orderBy('name')
                 ->paginate(10),
         ]);
@@ -46,9 +46,8 @@ class HallController extends Controller
     public function show(Hall $hall): View
     {
         return view('halls.show', [
-            'hall' => $hall->loadCount('sessions'),
+            'hall' => $hall->loadCount('seats'),
             'grid' => $this->halls->seatGrid($hall),
-            'stats' => $this->halls->seatStats($hall),
         ]);
     }
 

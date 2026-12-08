@@ -30,7 +30,6 @@ class ProfileController extends Controller
         return view('profile.bookings', [
             'active' => $active,
             'history' => $history,
-            'paidCount' => $active->filter(fn (Booking $booking): bool => $booking->isConfirmed())->count(),
             'pendingCount' => $active->filter(fn (Booking $booking): bool => $booking->isPending())->count(),
         ]);
     }

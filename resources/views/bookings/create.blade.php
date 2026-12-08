@@ -28,16 +28,12 @@
             <span class="stat__label">начало</span>
         </div>
         <div class="stat">
-            <span class="stat__value">{{ $session->ends_at->format('H:i') }}</span>
-            <span class="stat__label">окончание</span>
+            <span class="stat__value">{{ $session->movie->duration_label }}</span>
+            <span class="stat__label">длительность</span>
         </div>
         <div class="stat">
             <span class="stat__value">{{ number_format((float) $session->price, 0, ',', ' ') }} ₽</span>
             <span class="stat__label">цена за место</span>
-        </div>
-        <div class="stat">
-            <span class="stat__value">{{ $freeCount }}</span>
-            <span class="stat__label">свободных мест</span>
         </div>
     </div>
 
@@ -63,7 +59,6 @@
     <div class="card">
         <div class="card__head">
             <h2 class="section-title">Схема зала</h2>
-            <p class="muted">Места удерживаются {{ $holdMinutes }} минут после бронирования.</p>
         </div>
 
         @if (empty($grid))
@@ -116,7 +111,6 @@
                     <div class="services">
                         <div class="services__head">
                             <h2 class="section-title">Дополнительные услуги</h2>
-                            <p class="muted">Попкорн, напитки и другое. Цена добавится к билетам.</p>
                         </div>
 
                         <div class="services__list">

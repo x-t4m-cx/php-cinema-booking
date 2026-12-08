@@ -17,7 +17,6 @@
         <label class="field__label" for="duration_minutes">Длительность, минут</label>
         <input class="field__input" id="duration_minutes" name="duration_minutes" type="number" min="1" max="600" required
                value="{{ old('duration_minutes', $movie->duration_minutes) }}">
-        <p class="field__hint">Например, 135 минут — это 2 ч 15 мин.</p>
         @error('duration_minutes')<p class="field__error">{{ $message }}</p>@enderror
     </div>
 
@@ -34,9 +33,6 @@
                 <input name="is_active" type="checkbox" value="1" @checked(old('is_active', $movie->is_active ?? true))>
                 В прокате
             </label>
-            <p class="field__hint">
-                Снятый с показа фильм остаётся в старых сеансах, но новые на него создать нельзя.
-            </p>
         </div>
     @endcan
 

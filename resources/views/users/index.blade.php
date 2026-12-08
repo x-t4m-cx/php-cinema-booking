@@ -6,9 +6,6 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">Пользователи</h1>
-            <p class="page-subtitle">
-                Покупатели и менеджеры панели. Роль администратора через панель не назначается.
-            </p>
         </div>
         <a class="btn btn--primary" href="{{ route('users.create') }}">Добавить менеджера</a>
     </div>
@@ -32,7 +29,7 @@
                             <td>{{ $user->name }}</td>
                             <td class="nowrap">{{ $user->email }}</td>
                             <td>
-                                <span class="role role--{{ $user->role->value }}">{{ $user->role->label() }}</span>
+                                <span class="role">{{ $user->role->label() }}</span>
                             </td>
                             <td class="table__actions">
                                 @if ($user->isAdmin())

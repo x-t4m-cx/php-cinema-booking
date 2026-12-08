@@ -6,7 +6,6 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">Дополнительные услуги</h1>
-            <p class="page-subtitle">Попкорн, напитки и другие услуги, которые можно добавить к брони.</p>
         </div>
         @can('create', App\Models\Service::class)
             <a class="btn btn--primary" href="{{ route('services.create') }}">Добавить услугу</a>
@@ -29,7 +28,6 @@
                     <tr>
                         <th>Название</th>
                         <th>Цена</th>
-                        <th>В бронированиях</th>
                         <th class="table__actions">Действия</th>
                     </tr>
                 </thead>
@@ -43,7 +41,6 @@
                                 @endif
                             </td>
                             <td class="nowrap">{{ number_format((float) $service->price, 0, ',', ' ') }} ₽</td>
-                            <td><span class="badge">{{ $service->booking_services_count }}</span></td>
                             <td class="table__actions">
                                 @can('update', $service)
                                     <a class="btn btn--sm" href="{{ route('services.edit', $service) }}">Изменить</a>

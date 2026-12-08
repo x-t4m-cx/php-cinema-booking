@@ -6,9 +6,6 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">Редактирование места</h1>
-            <p class="page-subtitle">
-                Зал «{{ $hall->name }}» · {{ $hall->rows_count }} рядов, {{ $hall->seats_per_rows }} мест в ряду
-            </p>
         </div>
         <a class="btn btn--ghost" href="{{ route('halls.show', $hall) }}">К сетке зала</a>
     </div>

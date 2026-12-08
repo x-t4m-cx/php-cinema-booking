@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Enums\BookingStatus;
 use App\Models\Hall;
 use App\Models\Seat;
 use Illuminate\Support\Collection;
@@ -110,46 +109,14 @@ class HallService
 
     public function seatGrid(Hall $hall): array
     {
-        $booked = $this->bookedSeatIds($hall);
-
         return $hall->seats()
             ->orderBy('row_number')
             ->orderBy('seat_number')
             ->get()
             ->groupBy('row_number')
             ->map(fn (Collection $seats): array => $seats
-                ->map(fn (Seat $seat): array => [
-                    'seat' => $seat,
-                    'booked' => $booked->contains($seat->id),
-                ])
+                ->map(fn (Seat $seat): array => ['seat' => $seat])
                 ->all())
             ->all();
-    }
-
-    public function seatStats(Hall $hall): array
-    {
-        return [
-            'total' => $hall->seats()->count(),
-            'active' => $hall->seats()->where('is_active', true)->count(),
-            'inactive' => $hall->seats()->where('is_active', false)->count(),
-            'booked' => $this->bookedSeatIds($hall)->count(),
-        ];
-    }
-
-    private function bookedSeatIds(Hall $hall): Collection
-    {
-        return DB::table('booking_seats')
-            ->join('bookings', 'bookings.id', '=', 'booking_seats.booking_id')
-            ->join('seats', 'seats.id', '=', 'booking_seats.seat_id')
-            ->where('seats.hall_id', $hall->id)
-            ->where(function ($query): void {
-                $query->where('bookings.status', BookingStatus::Confirmed->value)
-                    ->orWhere(function ($query): void {
-                        $query->where('bookings.status', BookingStatus::Pending->value)
-                            ->where('bookings.expires_at', '>', now());
-                    });
-            })
-            ->distinct()
-            ->pluck('booking_seats.seat_id');
     }
 }

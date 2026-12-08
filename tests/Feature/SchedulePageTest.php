@@ -160,7 +160,6 @@ class SchedulePageTest extends TestCase
 
         $this->get(route('schedule.index', ['date' => 'all']))
             ->assertOk()
-            ->assertSee('Все будущие сеансы с сегодняшнего дня.')
             ->assertSeeInOrder(['26.10.2026', 'Дюна', '14:00', '27.10.2026', 'Интерстеллар', '15:00'])
             ->assertDontSee('20:00')
             ->assertSee(route('schedule.index'), false);

@@ -25,8 +25,6 @@ class RegisterController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()
-            ->route('movies.index')
-            ->with('status', 'Регистрация завершена. Добро пожаловать!');
+        return redirect()->route('movies.index');
     }
 }

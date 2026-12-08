@@ -14,9 +14,9 @@
                         @else
                             @php($seatUrl = route('seats.show', $seat))
                         @endcan
-                        <a class="seat {{ $seat->is_active ? 'seat--active' : 'seat--inactive' }} {{ $cell['booked'] ? 'seat--booked' : '' }}"
+                        <a class="seat {{ $seat->is_active ? 'seat--active' : 'seat--inactive' }}"
                            href="{{ $seatUrl }}"
-                           title="{{ $seat->label }}{{ $cell['booked'] ? ' · есть брони' : '' }}">
+                           title="{{ $seat->label }}">
                             {{ $seat->seat_number }}
                         </a>
                     @endforeach
